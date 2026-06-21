@@ -1,21 +1,30 @@
 # Windows Power Configuration Audit Toolkit
 
-A read-only PowerShell toolkit for Windows power-plan, battery, and sleep configuration reporting.
+PowerShell tools for Windows power-plan, battery and sleep reporting plus guarded power configuration repair.
 
-## Features
-
-- Active power plan detection
-- Available power scheme inventory
-- Battery health and charge context where supported
-- Sleep-state availability reporting
-- TXT, CSV, JSON, and HTML reports
-
-## Run
+## Audit
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File .\Windows_Power_Configuration_Audit_Toolkit.ps1
 ```
 
-## Safety
+## Repair
 
-Read-only reporting only. No power settings are changed.
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File .\Windows_Power_Configuration_Repair_Toolkit.ps1 -PowerPlan Balanced -DryRun
+```
+
+Examples:
+
+```powershell
+.\Windows_Power_Configuration_Repair_Toolkit.ps1 -PowerPlan Balanced
+.\Windows_Power_Configuration_Repair_Toolkit.ps1 -SleepAfterMinutesAC 30 -DisplayOffMinutesAC 10
+.\Windows_Power_Configuration_Repair_Toolkit.ps1 -RestoreDefaultSchemes
+.\Windows_Power_Configuration_Repair_Toolkit.ps1 -DisableHibernation
+```
+
+The repair script captures active plans, sleep states and battery context before and after repair. It supports `-DryRun`, confirmation, logs and clear exit codes. Restoring default schemes removes custom power plans, and disabling hibernation also disables Fast Startup on many systems.
+
+## Author
+
+Dewald Pretorius — L2 IT Support Engineer
